@@ -27,7 +27,7 @@ namespace TODO
         private readonly MySqlConnection connect;
         private readonly int _currentUserId;
 
-        public Window1(MySqlConnection connect, int currentUserId)
+        public Window1(MySqlConnection connect, int currentUserId, string UserStatus)
         {
             InitializeComponent();
             this.connect = connect;
@@ -110,6 +110,11 @@ namespace TODO
             {
                 MessageBox.Show("Выберите заметку в таблице для удаления!");
             }
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            
         }
     }
 }
