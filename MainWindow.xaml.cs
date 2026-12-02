@@ -50,10 +50,11 @@ namespace TODO
             if (VerifyPassword(password, reader.GetString("PasswordHash")))
             {
                 //создание токена но мне лень
+                MessageBox.Show("Вы авторизированны");
                 reader.Close();
-                Window1 window1 = new(connect, user_id);
-                window1.Show();
-                this.Close();
+                //Window1 window1 = new(connect, user_id);
+                //window1.Show();
+                //this.Close();
             }
 
         }
