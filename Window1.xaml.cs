@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Tls;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -26,13 +27,18 @@ namespace TODO
     {
         private readonly MySqlConnection connect;
         private readonly int _currentUserId;
+        private string UserStatus;
 
         public Window1(MySqlConnection connect, int currentUserId, string UserStatus)
         {
             InitializeComponent();
             this.connect = connect;
             _currentUserId = currentUserId;
+            this.UserStatus = UserStatus;
             LoadNotes();
+            if (UserStatus == "Admin"||UserStatus == "SuperAdmin") {
+                bt2.Visibility = Visibility.Visible;
+            }
         }
 
         private void LoadNotes()
@@ -58,6 +64,7 @@ namespace TODO
                 }
             }
             NotesGrid.ItemsSource = notes;
+
 
         }
 
@@ -114,7 +121,8 @@ namespace TODO
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-            
+            AdminPanel adminPanel = new(connect,UserStatus);
+            adminPanel.Show();
         }
     }
 }

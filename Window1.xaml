@@ -38,7 +38,7 @@
         <Grid Grid.Row="3">
             <Button Content="Удалить заметку" HorizontalAlignment="Left" Width="130" Height="32" Click="Button_Click_1"/>
             <Button Content="Добавить заметку" HorizontalAlignment="Right" Width="130" Height="32" Click="Button_Click"/>
-            <Button Content="Админ Панель" HorizontalAlignment="Center" Width="130" Height="32" Click="Button_Click_2"/>
+            <Button x:Name="bt2" Content="Админ Панель" HorizontalAlignment="Center" Width="130" Height="32" Click="Button_Click_2" Visibility="Hidden"/>
         </Grid>
     </Grid>
 </Window>

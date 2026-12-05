@@ -1,0 +1,51 @@
+﻿<Window x:Class="TODO.AdminPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TODO"
+        mc:Ignorable="d"
+        Title="AdminPanel" Height="840" Width="566">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Таблица заметок -->
+        <DataGrid x:Name="UsersGrid" Grid.Row="0" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" SelectionMode="Single" Margin="0,0,0,10" SelectionChanged="UsersGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40" IsReadOnly="True"/>
+                <DataGridTextColumn Header="UserName" Binding="{Binding Username}" Width="150" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Password" Binding="{Binding PasswordHash}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="UserStatus" Binding="{Binding UserStatus}" Width="*" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+            <TextBlock Text="Login:" Foreground="Gray" FontSize="11"/>
+            <TextBox x:Name="LoginInput" MaxLength="45" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="PasswordHash:" Foreground="Gray" FontSize="11"/>
+            <TextBox x:Name="PasswordInput" MaxLength="500" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+        </StackPanel>
+        <StackPanel x:Name="UserStatusPanel" Grid.Row="3" Margin="0,0,0,12" Visibility="Hidden">
+
+            <TextBlock Text="Userststus:" Foreground="Gray" FontSize="11"/>
+            <TextBox x:Name="StatusInput" MaxLength="500" Height="28" VerticalContentAlignment="Center" Padding="5,0" Text="User"/>
+        </StackPanel>
+
+
+        <Grid Grid.Row="4">
+            <Button Content="Удалить пользователя" HorizontalAlignment="Left" Width="140" Height="32" Click="Button_Click_2" />
+            <Button Content="Изменить пользователя" HorizontalAlignment="Center" Width="140" Height="32" Click="Button_Click_1" />
+            <Button Content="Добавить пользователя" HorizontalAlignment="Left" Width="140" Height="32" Margin="396,0,0,0" VerticalAlignment="Bottom" Click="Button_Click" />
+        </Grid>
+    </Grid>
+</Window>
