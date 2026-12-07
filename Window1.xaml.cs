@@ -46,10 +46,17 @@ namespace TODO
             var notes = new List<NoteItem>();
 
             string query = "SELECT Id, Title, Content, CreatedAt FROM notes WHERE UserId = @userId ORDER BY Id DESC";
+            if (UserStatus !="User")
+            {
+                query = "SELECT Id, Title, Content, CreatedAt FROM notes ORDER BY Id DESC";
+            }
             using (var cmd = new MySqlCommand(query, connect))
             {
-                cmd.Parameters.AddWithValue("@userId", _currentUserId);
-                using (var reader = cmd.ExecuteReader())
+                if (UserStatus == "User")
+                {
+                    cmd.Parameters.AddWithValue("@userId", _currentUserId);
+                }
+                    using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {

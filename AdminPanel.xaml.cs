@@ -122,17 +122,28 @@ namespace TODO
 
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Заполните и заголовок, и текст заметки!");
+                MessageBox.Show("Заполните и логин, и пароль пользователся!");
                 return;
             }
-            string sql = $"UPDATE users SET PasswordHash = {password},UserStatus = {StatusInput.Text.Trim()} where login = \"{login}\";";
+            string sql = $"UPDATE users SET PasswordHash = \"{password}\",UserStatus = \"{StatusInput.Text.Trim()}\" where UserName = \"{login}\";";
             using var command = new MySqlCommand(sql, connect);
             command.ExecuteNonQuery();
+            Loadtd();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-
+            string login = LoginInput.Text.Trim();
+            string password = PasswordInput.Text.Trim();
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Заполните и логин, и пароль пользователся!");
+                return;
+            }
+            string sql = $"DELETE from users where UserName = \"{login}\";";
+            using var command = new MySqlCommand(sql, connect);
+            command.ExecuteNonQuery();
+            Loadtd();
         }
     }
 }
