@@ -42,17 +42,18 @@ namespace TODO
         {
             string login = loginTextBox.Text;
             string password = passwordTextBox.Text;
-            string sql = $"SELECT PasswordHash, Id FROM `ToDo`.`users` where username = \"{login}\";";
+            string sql = $"SELECT PasswordHash, Id, UserStatus FROM `ToDo`.`users` where username = \"{login}\";";
             using var command = new MySqlCommand(sql, connect);
             using var reader = command.ExecuteReader();
             reader.Read();
             int user_id = reader.GetInt16("Id");
+            string UserStatus = reader.GetString("UserStatus");
             if (VerifyPassword(password, reader.GetString("PasswordHash")))
             {
                 //создание токена но мне лень
                 MessageBox.Show("Вы авторизированны");
                 reader.Close();
-                Window1 window1 = new(connect, user_id);
+                Window1 window1 = new(connect, user_id, UserStatus);
                 window1.Show();
                 this.Close();
             }

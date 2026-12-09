@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Tls;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -26,13 +27,18 @@ namespace TODO
     {
         private readonly MySqlConnection connect;
         private readonly int _currentUserId;
+        private string UserStatus;
 
-        public Window1(MySqlConnection connect, int currentUserId)
+        public Window1(MySqlConnection connect, int currentUserId, string UserStatus)
         {
             InitializeComponent();
             this.connect = connect;
             _currentUserId = currentUserId;
+            this.UserStatus = UserStatus;
             LoadNotes();
+            if (UserStatus == "Admin"||UserStatus == "SuperAdmin") {
+                bt2.Visibility = Visibility.Visible;
+            }
         }
 
         private void LoadNotes()
@@ -40,10 +46,17 @@ namespace TODO
             var notes = new List<NoteItem>();
 
             string query = "SELECT Id, Title, Content, CreatedAt FROM notes WHERE UserId = @userId ORDER BY Id DESC";
+            if (UserStatus !="User")
+            {
+                query = "SELECT Id, Title, Content, CreatedAt FROM notes ORDER BY Id DESC";
+            }
             using (var cmd = new MySqlCommand(query, connect))
             {
-                cmd.Parameters.AddWithValue("@userId", _currentUserId);
-                using (var reader = cmd.ExecuteReader())
+                if (UserStatus == "User")
+                {
+                    cmd.Parameters.AddWithValue("@userId", _currentUserId);
+                }
+                    using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
@@ -58,6 +71,7 @@ namespace TODO
                 }
             }
             NotesGrid.ItemsSource = notes;
+
 
         }
 
@@ -110,6 +124,12 @@ namespace TODO
             {
                 MessageBox.Show("Выберите заметку в таблице для удаления!");
             }
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            AdminPanel adminPanel = new(connect,UserStatus);
+            adminPanel.Show();
         }
     }
 }
