@@ -1,0 +1,14 @@
+﻿using MySql.Data;
+using MySql.Data.MySqlClient;
+using System.Configuration;
+using System.Data;
+using System.Windows;
+
+namespace TODO
+{
+    /// <summary>
+    /// Interaction logic for App.xaml
+    /// </summary>
+    public partial class App : Application
+    { }    
+}
